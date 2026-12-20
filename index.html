@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术狗 · 独立开发者 / 创业者</title>
+<style>
+:root{
+  --violet:#6C5CE7;
+  --violet-deep:#5846C8;
+  --cyan:#00CEC9;
+  --pink:#FD79A8;
+  --amber:#FDCB6E;
+  --ink:#241B47;
+  --sub:#6B6486;
+  --card:#FFFFFF;
+  --bg:#F7F6FF;
+  --radius:24px;
+  --shadow:0 14px 40px rgba(80,60,180,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6;
+}
+img{max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 导航 */
+header{position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(108,92,231,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900}
+.brand .mark{width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;
+  box-shadow:0 6px 14px rgba(108,92,231,.35)}
+.brand small{display:block;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:2px}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s;color:var(--sub)}
+.menu a:hover{background:rgba(108,92,231,.1);color:var(--violet)}
+.btn-contact{background:linear-gradient(135deg,var(--violet),var(--violet-deep));color:#fff;
+  padding:11px 24px;border-radius:999px;font-weight:800;font-size:14px;border:none;cursor:pointer;
+  box-shadow:0 6px 16px rgba(108,92,231,.35);transition:.15s}
+.btn-contact:hover{transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* Hero */
+.hero{margin-top:72px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 82% 20%,rgba(0,206,201,.16),transparent 40%),
+             radial-gradient(circle at 10% 80%,rgba(253,121,168,.14),transparent 42%),
+             linear-gradient(180deg,#F7F6FF,#fff);}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:90px 0 80px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,92,231,.1);
+  color:var(--violet);font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;margin-bottom:22px}
+.badge .dot{width:8px;height:8px;background:var(--cyan);border-radius:50%;animation:pulse 1.8s infinite}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.12;font-weight:900;letter-spacing:1px;margin-bottom:18px}
+.hero h1 .grad{background:linear-gradient(135deg,var(--violet),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(17px,2.2vw,21px);color:var(--sub);font-weight:700;margin-bottom:16px}
+.hero .intro{font-size:16px;color:var(--sub);max-width:520px;line-height:1.9;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:999px;
+  font-weight:800;font-size:15px;cursor:pointer;transition:.15s;border:none}
+.btn.primary{background:linear-gradient(135deg,var(--violet),var(--violet-deep));color:#fff;
+  box-shadow:0 8px 20px rgba(108,92,231,.32)}
+.btn.primary:hover{transform:translateY(-3px)}
+.btn.ghost{background:#fff;color:var(--violet);border:2px solid rgba(108,92,231,.25)}
+.btn.ghost:hover{transform:translateY(-3px);border-color:var(--violet)}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:440px}
+.hero-art .avatar{width:min(100%,400px);filter:drop-shadow(0 24px 30px rgba(80,60,180,.18));animation:float 5s ease-in-out infinite}
+.float-chip{position:absolute;background:#fff;border-radius:16px;padding:11px 16px;
+  box-shadow:var(--shadow);font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;
+  animation:float 4.5s ease-in-out infinite}
+.float-chip .em{font-size:20px}
+.fc1{top:40px;left:-6px}
+.fc2{bottom:70px;right:-10px;animation-delay:1s}
+.fc3{bottom:20px;left:20px;animation-delay:2s}
+
+/* 统计 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:20px}
+.stat{background:#fff;border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(108,92,231,.06)}
+.stat .num{font-size:clamp(28px,4vw,40px);font-weight:900;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .label{font-size:13px;color:var(--sub);font-weight:700;margin-top:4px}
+
+/* 通用 */
+section{padding:92px 0;position:relative}
+.tag{display:inline-block;color:var(--violet);font-weight:900;font-size:13px;letter-spacing:2px;
+  background:rgba(108,92,231,.1);padding:7px 18px;border-radius:999px;margin-bottom:14px}
+.sec-title{font-size:clamp(28px,4vw,44px);font-weight:900;text-align:center;margin-bottom:12px}
+.sec-sub{text-align:center;color:var(--sub);font-size:16px;margin-bottom:48px;max-width:620px;margin-left:auto;margin-right:auto}
+
+/* 关于 */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.about-visual{position:relative}
+.about-card{background:linear-gradient(155deg,var(--violet),var(--violet-deep));border-radius:28px;
+  padding:36px;color:#fff;box-shadow:0 20px 50px rgba(108,92,231,.3)}
+.about-card h3{font-size:24px;font-weight:900;margin-bottom:8px}
+.about-card p{opacity:.9;font-size:15px;line-height:1.9}
+.about-card .quote{font-size:clamp(32px,5vw,44px);line-height:1;opacity:.4;margin-bottom:6px}
+.about-text h3{font-size:26px;font-weight:900;margin-bottom:16px}
+.about-text p{color:var(--sub);line-height:2;margin-bottom:16px;font-size:15.5px}
+.about-text .hl{color:var(--violet);font-weight:800}
+.skill-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.skill-tags span{background:var(--bg);border:1px solid rgba(108,92,231,.14);color:var(--violet);
+  padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800}
+
+/* 项目 */
+.projects{background:var(--bg)}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.p-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+  border:1px solid rgba(108,92,231,.07);transition:.25s;display:flex;flex-direction:column}
+.p-card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(80,60,180,.16)}
+.p-ico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:18px}
+.p-ico.c1{background:rgba(108,92,231,.12)}
+.p-ico.c2{background:rgba(0,206,201,.14)}
+.p-ico.c3{background:rgba(253,121,168,.14)}
+.p-ico.c4{background:rgba(253,203,110,.2)}
+.p-card h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.p-card p{color:var(--sub);font-size:14px;line-height:1.8;flex:1}
+.p-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.p-tags span{font-size:11px;font-weight:800;color:var(--violet);background:rgba(108,92,231,.08);padding:5px 11px;border-radius:999px}
+
+/* 时间线 */
+.timeline{background:#fff}
+.tl{position:relative;max-width:760px;margin:0 auto;padding-left:38px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;
+  background:linear-gradient(180deg,var(--violet),var(--cyan));border-radius:3px}
+.tl-item{position:relative;margin-bottom:30px}
+.tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:17px;height:17px;border-radius:50%;
+  background:#fff;border:4px solid var(--violet);box-shadow:0 0 0 4px rgba(108,92,231,.12)}
+.tl-item .year{font-size:13px;font-weight:900;color:var(--cyan);letter-spacing:1px}
+.tl-item h4{font-size:18px;font-weight:900;margin:4px 0 6px}
+.tl-item p{color:var(--sub);font-size:14.5px;line-height:1.8}
+
+/* 联系 */
+.contact{background:linear-gradient(135deg,var(--violet),var(--violet-deep));color:#fff;text-align:center;overflow:hidden;position:relative}
+.contact::before,.contact::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.contact::before{width:320px;height:320px;top:-120px;left:-90px}
+.contact::after{width:260px;height:260px;bottom:-110px;right:-70px}
+.contact-inner{position:relative;z-index:2}
+.contact h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;margin-bottom:14px}
+.contact p{font-size:17px;opacity:.92;margin-bottom:30px}
+.contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.c-btn{background:#fff;color:var(--violet-deep);border-radius:14px;padding:14px 26px;font-weight:800;font-size:15px;
+  display:flex;align-items:center;gap:9px;box-shadow:0 8px 20px rgba(0,0,0,.15);transition:.15s}
+.c-btn:hover{transform:translateY(-3px)}
+.contact-note{margin-top:22px;font-size:13px;opacity:.75}
+
+/* 页脚 */
+footer{background:#1E1740;color:#b6add6;text-align:center;padding:38px 0 30px}
+footer .brand{justify-content:center;color:#fff;margin-bottom:12px}
+footer p{font-size:13px;line-height:1.9}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero .intro{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-art{margin-top:20px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .p-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;
+    padding:14px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .menu.open{display:flex}
+  .menu-toggle{display:block}
+  .menu a{width:100%;text-align:center}
+  .p-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:12px}
+  .float-chip{display:none}
+  section{padding:64px 0}
+  .hero-inner{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <span class="mark">狗</span>
+      <span>技术狗<small>INDEPENDENT DEVELOPER</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#home">首页</a>
+      <a href="#about">关于我</a>
+      <a href="#projects">项目作品</a>
+      <a href="#timeline">成长经历</a>
+      <a href="#contact">联系我</a>
+    </nav>
+    <button class="btn-contact" onclick="document.getElementById('contact').scrollIntoView()">聊聊合作</button>
+    <button class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="home" style="padding:0">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge"><span class="dot"></span>目前开放合作中</span>
+      <h1>你好，我是<br><span class="grad">技术狗</span> 👋</h1>
+      <div class="role">独立开发者 · 技术狗信息科技有限公司创始人</div>
+      <p class="intro">热爱造轮子的人。专注 Web 前端与创意编程工具，做过面向青少年的掌控板在线编程平台，也在运营「技术狗」的产品矩阵。相信好工具能让创造变得简单又快乐。</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="document.getElementById('projects').scrollIntoView()">🚀 看看我的项目</button>
+        <button class="btn ghost" onclick="document.getElementById('contact').scrollIntoView()">✉️ 联系我</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="avatar" viewBox="0 0 400 420">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#EFE9FF"/><stop offset="1" stop-color="#D9F6F3"/>
+          </linearGradient>
+          <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3A2E5D"/><stop offset="1" stop-color="#241B47"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="210" r="185" fill="url(#bg)"/>
+        <circle cx="200" cy="210" r="185" fill="none" stroke="#fff" stroke-width="6"/>
+        <!-- 身体 -->
+        <path d="M90 420 Q95 315 200 315 Q305 315 310 420 Z" fill="#6C5CE7"/>
+        <path d="M170 316 L200 350 L230 316 L200 300 Z" fill="#fff"/>
+        <!-- 脖子 -->
+        <rect x="180" y="278" width="40" height="40" rx="12" fill="#F6C9A8"/>
+        <!-- 脸 -->
+        <ellipse cx="200" cy="205" rx="88" ry="96" fill="#FBD9B8"/>
+        <!-- 耳朵 -->
+        <ellipse cx="112" cy="210" rx="14" ry="20" fill="#F6C9A8"/>
+        <ellipse cx="288" cy="210" rx="14" ry="20" fill="#F6C9A8"/>
+        <!-- 头发 -->
+        <path d="M112 195 Q110 108 200 108 Q290 108 288 195 Q270 160 244 158 Q230 180 196 178 Q150 176 112 195 Z" fill="url(#hair)"/>
+        <path d="M120 190 Q140 140 200 140 Q260 140 280 190" fill="none" stroke="#4B3D74" stroke-width="8" stroke-linecap="round"/>
+        <!-- 眼睛 -->
+        <ellipse cx="170" cy="212" rx="10" ry="13" fill="#241B47"/>
+        <ellipse cx="230" cy="212" rx="10" ry="13" fill="#241B47"/>
+        <circle cx="167" cy="208" r="3.5" fill="#fff"/><circle cx="227" cy="208" r="3.5" fill="#fff"/>
+        <!-- 眉毛 -->
+        <path d="M156 192 Q170 186 184 192" stroke="#3A2E5D" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M216 192 Q230 186 244 192" stroke="#3A2E5D" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- 嘴 -->
+        <path d="M182 248 Q200 266 218 248" stroke="#D9836A" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- 腮红 -->
+        <ellipse cx="145" cy="238" rx="15" ry="9" fill="#F7A9A0" opacity=".55"/>
+        <ellipse cx="255" cy="238" rx="15" ry="9" fill="#F7A9A0" opacity=".55"/>
+        <!-- 眼镜 -->
+        <circle cx="170" cy="212" r="24" fill="none" stroke="#241B47" stroke-width="4"/>
+        <circle cx="230" cy="212" r="24" fill="none" stroke="#241B47" stroke-width="4"/>
+        <path d="M194 212 Q200 206 206 212" stroke="#241B47" stroke-width="4" fill="none"/>
+      </svg>
+      <div class="float-chip fc1"><span class="em">💻</span> 独立开发者</div>
+      <div class="float-chip fc2"><span class="em">🚀</span> 连续创业</div>
+      <div class="float-chip fc3"><span class="em">⚡</span> 创意编程</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num">5+</div><div class="label">年开发经验</div></div>
+      <div class="stat"><div class="num">10+</div><div class="label">上线项目</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">产品线矩阵</div></div>
+      <div class="stat"><div class="num">∞</div><div class="label">脑洞与热情</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="quote">"</div>
+        <h3>用工具释放创造力</h3>
+        <p>我相信，好的工具不该是少数人的专利。无论是让孩子用积木就能写出第一行代码，还是让创业者快速搭建产品，我都想让技术变得触手可及。</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="tag">ABOUT ME</span>
+      <h3>关于我</h3>
+      <p>我是 <span class="hl">技术狗</span>，一名独立开发者与创业者。痴迷于把复杂的东西做得简单好用，从 Web 前端到创意编程教育工具，都喜欢亲自上手打磨。</p>
+      <p>目前在做面向青少年的 <span class="hl">H5 掌控板在线编程工具</span>——用 Scratch 风格积木实时生成 MicroPython 代码，目标是「无板直看、离线可用」。同时运营 <span class="hl">技术狗信息科技有限公司</span>，旗下有软件商店、wonOS、wonTV、won助理等产品线。</p>
+      <p>平时也折腾 Minecraft 启动器、独立搜索引擎等小项目。喜欢看到想法从 0 到 1 落地的过程。</p>
+      <div class="skill-tags">
+        <span>Web 前端</span><span>HTML / CSS / JS</span><span>Blockly 积木</span>
+        <span>MicroPython</span><span>Python</span><span>产品设计</span><span>独立开发</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div style="text-align:center"><span class="tag">MY WORK</span></div>
+    <h2 class="sec-title">项目作品</h2>
+    <p class="sec-sub">一些我亲手打造、并持续迭代的项目</p>
+    <div class="p-grid">
+      <div class="p-card">
+        <div class="p-ico c1">🧩</div>
+        <h3>掌控板在线编程工具</h3>
+        <p>H5 版图形化编程平台，Scratch 风格积木实时生成 MicroPython 代码，支持无板直看、离线可用，让青少年零门槛学编程。</p>
+        <div class="p-tags"><span>H5</span><span>Blockly</span><span>MicroPython</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-ico c2">🐶</div>
+        <h3>技术狗官网</h3>
+        <p>技术狗信息科技有限公司官方网站，展示软件商店、wonOS 等产品矩阵，复古拟物化视觉风格，接入 QQ 登录。</p>
+        <div class="p-tags"><span>品牌官网</span><span>产品展示</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-ico c3">🛒</div>
+        <h3>技术狗软件商店</h3>
+        <p>公司核心产品线之一，聚合实用软件与工具，为用户提供发现、下载、管理的一站式体验。</p>
+        <div class="p-tags"><span>产品矩阵</span><span>平台</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-ico c4">🖥️</div>
+        <h3>wonOS / wonTV / won助理</h3>
+        <p>技术狗旗下产品矩阵：轻量操作系统 wonOS、技术狗电视台 wonTV，以及智能助手 won助理，覆盖多种使用场景。</p>
+        <div class="p-tags"><span>操作系统</span><span>媒体</span><span>AI 助手</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-ico c2">🎮</div>
+        <h3>Minecraft 启动器</h3>
+        <p>基于 Python 开发的游戏启动器，支持版本管理、模组加载等，是早年练手也一直在维护的开源向作品。</p>
+        <div class="p-tags"><span>Python</span><span>桌面工具</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-ico c1">🔍</div>
+        <h3>技术狗搜索引擎</h3>
+        <p>作为官网附属模块的独立搜索引擎，以单 HTML 文件形式嵌入，主打轻量与垂直内容聚合。</p>
+        <div class="p-tags"><span>搜索</span><span>独立 HTML</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline" id="timeline">
+  <div class="wrap">
+    <div style="text-align:center"><span class="tag">JOURNEY</span></div>
+    <h2 class="sec-title">成长经历</h2>
+    <p class="sec-sub">一路折腾，一路成长</p>
+    <div class="tl">
+      <div class="tl-item"><div class="year">NOW · 现在</div><h4>独立开发 & 创业并行</h4><p>双线推进掌控板编程工具与技术狗公司官网，同时探索 AI 与创意编程的更多可能。</p></div>
+      <div class="tl-item"><div class="year">近期</div><h4>创立技术狗信息科技有限公司</h4><p>搭建软件商店、wonOS、wonTV、won助理等产品矩阵，完成品牌官网与搜索引擎建设。</p></div>
+      <div class="tl-item"><div class="year">积累期</div><h4>深耕 Web 前端与创意工具</h4><p>专注 H5 应用开发，形成 Blockly → MicroPython 的实时代码生成方案，追求极致的易用体验。</p></div>
+      <div class="tl-item"><div class="year">起步</div><h4>写下第一行代码</h4><p>从 Python 与 Minecraft 启动器开始，被「用代码创造东西」这件事深深吸引，从此一发不可收拾。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <h2>让我们一起创造点什么</h2>
+    <p>有想法、有项目、或者只是想聊聊技术？欢迎联系我！</p>
+    <div class="contact-btns">
+      <a class="c-btn" href="mailto:hello@example.com">✉️ 发邮件</a>
+      <a class="c-btn" href="#">📺 哔哩哔哩</a>
+      <a class="c-btn" href="#">💬 QQ 交流</a>
+    </div>
+    <div class="contact-note">邮箱与社交链接为占位示例，替换成你的真实信息即可使用</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="mark">狗</span><span>技术狗</span></div>
+    <p>© 2026 技术狗 · 用热爱写代码，用工具释放创造力。<br>本页面为个人展示作品，内容可自由替换。</p>
+  </div>
+</footer>
+
+<script>
+  var links = document.querySelectorAll('.menu a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      document.getElementById('menu').classList.remove('open');
+    });
+  }
+</script>
+</body>
+</html>
